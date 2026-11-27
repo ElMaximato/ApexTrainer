@@ -5,3 +5,4 @@ python-decouple>=3.8
 djangorestframework-simplejwt>=5.5
 django-cors-headers>=4.0
 zeep>=4.2
+mysqlclient>=2.2

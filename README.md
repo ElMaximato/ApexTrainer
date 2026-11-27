@@ -166,3 +166,41 @@ src/     api.ts (cliente de la API) · App.tsx · index.css
 - **Protección de datos**: consentimiento (aviso de privacidad) al registrarse, datos mínimos.
 - **Secretos en .env**, fuera del repositorio.
 - **HTTPS/TLS**: en despliegue real se pone detrás de HTTPS (la cookie ya usa `Secure`).
+
+
+
+
+## Ejecución con Docker
+
+Con Docker puedes levantar todo el proyecto (MySQL, Django y React) con un solo comando, sin instalar Python, Node ni MySQL.
+
+### Requisitos
+- Docker Desktop (o Docker Engine con Docker Compose)
+
+### Pasos
+1. Clona el repositorio y entra a la carpeta:
+   ```
+   git clone <URL_DEL_REPOSITORIO>
+   cd <carpeta-del-repositorio>
+   ```
+2. Crea el archivo `.env` a partir de la plantilla y edítalo con tus propios valores:
+   ```
+   cp .env.example .env
+   ```
+   En PowerShell: `Copy-Item .env.example .env`
+3. Levanta los contenedores:
+   ```
+   docker compose up -d --build
+   ```
+4. Abre en el navegador:
+   - Frontend: http://localhost:5173
+   - Backend (Swagger): http://localhost:8000/swagger/
+
+### Comandos útiles
+- Ver contenedores: `docker ps`
+- Ver logs del backend: `docker compose logs backend`
+- Apagar (conserva los datos): `docker compose down`
+- Apagar y borrar también la base de datos: `docker compose down -v`
+
+### Persistencia de datos
+La base de datos usa el volumen `datos-mysql`, por lo que los datos se conservan al hacer `docker compose down` y `docker compose up`. Solo se borran si usas `down -v`.
